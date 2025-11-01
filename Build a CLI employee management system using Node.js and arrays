@@ -1,0 +1,59 @@
+const readline = require("readline-sync");
+
+let employees = []; // Store employees as objects
+
+function addEmployee() {
+  const id = readline.question("Enter Employee ID: ");
+  const name = readline.question("Enter Name: ");
+  const role = readline.question("Enter Role: ");
+  const salary = readline.questionFloat("Enter Salary: ");
+  employees.push({ id, name, role, salary });
+  console.log("✅ Employee added successfully!\n");
+}
+
+function viewEmployees() {
+  if (employees.length === 0) return console.log("No employees found.\n");
+  console.table(employees);
+}
+
+function updateEmployee() {
+  const id = readline.question("Enter Employee ID to update: ");
+  const emp = employees.find(e => e.id === id);
+  if (!emp) return console.log("❌ Employee not found.\n");
+
+  emp.name = readline.question(`Enter new name (${emp.name}): `) || emp.name;
+  emp.role = readline.question(`Enter new role (${emp.role}): `) || emp.role;
+  emp.salary = readline.questionFloat(`Enter new salary (${emp.salary}): `) || emp.salary;
+  console.log("✅ Employee updated successfully!\n");
+}
+
+function deleteEmployee() {
+  const id = readline.question("Enter Employee ID to delete: ");
+  const index = employees.findIndex(e => e.id === id);
+  if (index === -1) return console.log("❌ Employee not found.\n");
+  employees.splice(index, 1);
+  console.log("🗑️ Employee deleted successfully!\n");
+}
+
+function mainMenu() {
+  while (true) {
+    console.log("=== Employee Management System ===");
+    console.log("1. Add Employee");
+    console.log("2. View Employees");
+    console.log("3. Update Employee");
+    console.log("4. Delete Employee");
+    console.log("5. Exit");
+    const choice = readline.questionInt("Choose an option: ");
+
+    switch (choice) {
+      case 1: addEmployee(); break;
+      case 2: viewEmployees(); break;
+      case 3: updateEmployee(); break;
+      case 4: deleteEmployee(); break;
+      case 5: console.log("👋 Exiting..."); process.exit();
+      default: console.log("Invalid choice, try again!\n");
+    }
+  }
+}
+
+mainMenu();
